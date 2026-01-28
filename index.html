@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projekt Mari – Stomatološka ordinacija</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    /* GLOBAL STILOVI */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Lato', sans-serif;
+      color: #1a2a4e;
+      background-color: #ffffff;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: #2c1e3f;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 2rem;
+    }
+
+    /* NAVIGACIJA */
+    .navbar {
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+    }
+
+    .branding {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .branding img {
+      height: 80px;
+    }
+
+    .clinic-name {
+      font-size: 18px;
+      font-weight: bold;
+      color: #2c1e3f;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 16px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .lang-switch {
+      font-size: 14px;
+    }
+
+    /* HERO SEKCIJA */
+    .hero {
+      background-image: url('img/hero-osmijeh.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      text-align: center;
+      position: relative;
+      padding: 6rem 2rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: rgba(44, 30, 63, 0.6);
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h2 {
+      font-size: 20px;
+      font-weight: normal;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      background-color: #ddb6e2;
+      color: #2c1e3f;
+      padding: 0.6rem 1.5rem;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background-color: #d6c09d;
+    }
+
+    /* SEKCIJE */
+    section {
+      padding: 4rem 2rem;
+    }
+
+    .services {
+      background-color: #f9f4fc;
+      text-align: center;
+    }
+
+    .service-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .service-box {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      width: 280px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .service-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .about {
+      background-color: #fefaf5;
+    }
+
+    .about-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .about-inner img {
+      max-width: 400px;
+      border-radius: 12px;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .contact {
+      background-color: #f0f0f0;
+      text-align: center;
+    }
+
+    form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input, textarea {
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-family: 'Lato', sans-serif;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .map-container {
+      margin-top: 2rem;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background-color: #2c1e3f;
+      color: white;
+      font-size: 14px;
+    }
+
+    /* FADE-IN ANIMACIJA */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-inner {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .about-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .branding {
+        flex-direction: column;
+      }
+
+      .clinic-name {
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .hero h2 {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGACIJA -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="branding">
+        <img src="img/logo-mari.png" alt="Mari Dental logo" />
+        <span class="clinic-name">Stomatološka ordinacija dr.med.dent Maria Gluvačević</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#usluge">Usluge</a></li>
+        <li><a href="#onama">O nama</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <div class="lang-switch">
+        <a href="#">HR</a> / <a href="#">RU</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero fade-in">
+    <div class="hero-content">
+      <h1>Stručna i nježna briga za vaš osmijeh</h1>
+      <h2>Individualni pristup i bezbolna terapija u ugodnoj atmosferi</h2>
+      <a href="#kontakt" class="btn-primary">Rezervirajte termin</a>
+    </div>
+  </section>
+
+  <!-- USLUGE -->
+  <section id="usluge" class="services fade-in">
+    <div class="container">
+      <h2>Naše usluge</h2>
+      <div class="service-grid">
+        <div class="service-box">
+          <img src="img/usluga-estetika.jpg" alt="Estetska stomatologija" />
+          <h3>Estetska stomatologija</h3>
+          <p>Ljuskice, izbjeljivanje, digitalno planiranje osmijeha.</p>
+        </div>
+        <div class="service-box">
+          <img src="img/usluga-implantologija.jpg" alt="Implantologija" />
+          <h3>Implantologija</h3>
+          <p>Implantati, all-on-4, augmentacija kosti, sinus lift.</p>
+        </div>
+        <div class="service-box">
+          <img src="img/usluga-estetika-lica.jpg" alt="Estetika lica" />
+          <h3>Estetika lica</h3>
+          <p>Fileri, botox, microneedling, biostimulatori kolagena.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O NAMA -->
+  <section id="onama" class="about fade-in">
+    <div class="container about-inner">
+      <img src="img/doktorica-mari.jpg" alt="Dr. Maria Gluvačević" />
+      <div class="about-text">
+        <h2>O meni</h2>
+        <p>Završila sam fakultet 2006. godine, a potom poslijediplomski studij dentalne protetike i restaurativne stomatologije. Iskustvo sam stjecala u velikim stomatološkim ordinacijama, a poseban interes razvila sam za dentalne restauracije – kako protetske nadomjeske, tako i kompozitne.</p>
+        <p>Estetika lica područje je koje me nadahnjuje i kojem posvećujem stalno usavršavanje. Oduvijek sam sanjala o vlastitoj ordinaciji jer vjerujem da svaki pacijent zaslužuje individualni pristup, jasno definiran plan terapije te osjećaj sigurnosti i bezbolnog liječenja.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt" class="contact fade-in">
+    <div class="container">
+      <h2>Kontakt</h2>
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="text" name="ime" placeholder="Vaše ime" required>
+        <input type="email" name="email" placeholder="Vaš email" required>
+        <textarea name="poruka" placeholder="Vaša poruka" required></textarea>
+        <button type="submit" class="btn-primary">Pošaljite poruku</button>
+      </form>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps?q=Trešnjevka,+Zagreb&output=embed" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Maria – Stomatološka ordinacija</p>
+  </footer>
+
+  <!-- JAVASCRIPT ZA ANIMACIJU -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
